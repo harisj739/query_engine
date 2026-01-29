@@ -1,6 +1,6 @@
-# Rule-Based Segmentation & Query Evaluation Engine
+# Rule-Based Segmentation Engine
 
-This project is a production-style demo of a rule-based segmentation engine. Segment definitions are expressed as JSON, compiled into an AST, optimized with rule-based rewrites, and evaluated against user data stored in PostgreSQL and in-memory.
+This project demos a real-world segmentation engine at smaller scale. The logical query representation is separated from execution to mirror how real query engines handle optimization and evaluation. Segment definitions are expressed as JSON, compiled into an AST, optimized with rule-based rewrites, and evaluated against user data stored in PostgreSQL and in-memory.
 
 ## Architecture
 Layered packages:
@@ -114,29 +114,16 @@ users(id, age, country, score, is_active)
 
 Seed data is provided in `src/main/resources/data.sql`.
 
-## Running
-1. Configure PostgreSQL in `src/main/resources/application.yml`
-2. Start the service:
-```
-mvn spring-boot:run
-```
-3. Example request:
-```
-curl -X POST http://localhost:8080/segments/evaluate \
-  -H "Content-Type: application/json" \
-  -d '{"segments":[{"field":"age","op":">","value":25}]}'
-```
+## Run Locally
+1. Make sure Docker Desktop is installed. If not installed here, install from the
+official Docker website: https://docs.docker.com/desktop/#next-steps
+2. To start the Docker image, use the following commands in your local terminal:
+```bash
+./mvnw clean package
+docker-compose up --build
 
 ## Tests
 Unit tests cover parser, optimizer, and engine. Integration tests validate the API.
-
 ```
 mvn test
 ```
-
-## Notes on Query Engine Concepts
-This system demonstrates:
-- **Compilation**: JSON → AST → logical plan / Specification
-- **Optimization**: Rule-based rewrites over AST
-- **Evaluation**: In-memory execution and database-backed execution
-- **Observability**: Compilation and evaluation timing, match counts

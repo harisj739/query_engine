@@ -1,0 +1,4 @@
+com/example/segmentengine/api/SegmentControllerIT.class
+com/example/segmentengine/optimizer/OptimizerTest.class
+com/example/segmentengine/engine/SegmentEvaluationEngineTest.class
+com/example/segmentengine/parser/SegmentParserTest.class

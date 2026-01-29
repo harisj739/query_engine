@@ -1,0 +1,30 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:15
+    container_name: segmentation-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: segmentation_db
+      POSTGRES_USER: segmentation_user
+      POSTGRES_PASSWORD: segmentation_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: segmentation-engine
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/segmentation_db
+      SPRING_DATASOURCE_USERNAME: segmentation_user
+      SPRING_DATASOURCE_PASSWORD: segmentation_pass
+      SPRING_PROFILES_ACTIVE: docker
+
+volumes:
+  postgres_data:
